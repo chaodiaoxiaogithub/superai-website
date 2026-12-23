@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SuperAI Studio — 本地优先的 AI 研发与知识超级平台</title>
+  <meta name="description" content="SuperAI Studio 是面向现代开发者的本地优先 macOS 原生 AI 研发与知识超级平台，统一项目中心、可视化工作流、Skills 技能库、分层记忆库、神经网络知识图谱与多端 Agent MCP 协同。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://superai.us.mw/" />
+  <meta property="og:title" content="SuperAI Studio — 本地优先的 AI 研发与知识超级平台" />
+  <meta property="og:description" content="五大核心支柱：项目中心 · 工作流 · Skills 技能库 · 分层记忆库 · 神经网络知识图谱与 CodeGraph，通过统一本地 MCP 串联多端 AI Agent。" />
+  <link rel="canonical" href="https://superai.us.mw/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f5f5f7;
+      --surface: #ffffff;
+      --surface-muted: #f8f9fb;
+      --text: #111114;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+      --border: rgba(17, 17, 20, 0.08);
+      --border-strong: rgba(17, 17, 20, 0.14);
+      --accent: #0071e3;
+      --accent-soft: rgba(0, 113, 227, 0.08);
+      --glass: rgba(255, 255, 255, 0.82);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 32px -12px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 24px 60px -18px rgba(15, 23, 42, 0.12);
+      --tone-blue: #2563eb;
+      --tone-blue-bg: rgba(37, 99, 235, 0.09);
+      --tone-violet: #6d28d9;
+      --tone-violet-bg: rgba(109, 40, 217, 0.09);
+      --tone-teal: #0f766e;
+      --tone-teal-bg: rgba(15, 118, 110, 0.09);
+      --tone-amber: #b45309;
+      --tone-amber-bg: rgba(180, 83, 9, 0.09);
+      --tone-emerald: #15803d;
+      --tone-emerald-bg: rgba(21, 128, 61, 0.09);
+      --dot-color: rgba(15, 23, 42, 0.09);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0c0c0f;
+      --bg-soft: #131318;
+      --surface: #16161c;
+      --surface-muted: #1b1b22;
+      --text: #f4f4f6;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --glass: rgba(12, 12, 15, 0.8);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 16px 36px -12px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 28px 68px -18px rgba(0, 0, 0, 0.72);
+      --tone-blue: #60a5fa;
+      --tone-blue-bg: rgba(96, 165, 250, 0.14);
+      --tone-violet: #a78bfa;
+      --tone-violet-bg: rgba(167, 139, 250, 0.14);
+      --tone-teal: #2dd4bf;
+      --tone-teal-bg: rgba(45, 212, 191, 0.14);
+      --tone-amber: #fbbf24;
+      --tone-amber-bg: rgba(251, 191, 36, 0.14);
+      --tone-emerald: #4ade80;
+      --tone-emerald-bg: rgba(74, 222, 128, 0.14);
+      --dot-color: rgba(255, 255, 255, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; background: none; border: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 60px;
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      background: var(--glass);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
+      color: #fff;
+      font-size: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill-btn {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--accent); color: var(--text); }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 64px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      margin-bottom: 20px;
+    }
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    h1 {
+      font-size: clamp(34px, 4.6vw, 52px);
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .hero-sub {
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .btn-primary {
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-secondary {
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .metric-val {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-lbl {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Interactive macOS Window Mockup */
+    .window-shell {
+      border-radius: 20px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .window-bar {
+      height: 40px;
+      padding: 0 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .traffic {
+      display: flex;
+      gap: 7px;
+    }
+    .traffic span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .traffic .r { background: #ff5f57; }
+    .traffic .y { background: #febc2e; }
+    .traffic .g { background: #28c840; }
+    .window-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .window-body {
+      display: grid;
+      grid-template-columns: 164px 1fr;
+      min-height: 360px;
+    }
+    .win-sidebar {
+      border-right: 1px solid var(--border);
+      background: var(--surface-muted);
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .win-nav-item {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .win-nav-item:hover { background: var(--border); color: var(--text); }
+    .win-nav-item.active {
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .win-main {
+      padding: 18px 20px;
+      background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 18px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .win-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .win-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .win-card {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .win-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .win-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .win-row:first-child { border-top: none; padding-top: 0; }
+    .win-row-sub { color: var(--text-muted); font-size: 11.5px; }
+    .status-ok {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--tone-emerald);
+      background: var(--tone-emerald-bg);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Sections */
+    .section {
+      padding: 72px 0;
+      border-top: 1px solid var(--border);
+    }
+    .section-soft { background: var(--bg-soft); }
+    .section-head {
+      max-width: 660px;
+      margin-bottom: 40px;
+    }
+    .section-kicker {
+      font-size: 12.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: clamp(26px, 3.2vw, 36px);
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .section-desc {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+    }
+
+    /* 5 Pillars Grid */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .pillar {
+      grid-column: span 2;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .pillar.wide { grid-column: span 3; }
+    .pillar:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+    .pillar-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .pillar h3 {
+      font-size: 17px;
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+    }
+    .pillar p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+    .pillar-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .pillar-points li::before {
+      content: "·";
+      margin-right: 7px;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* Architecture Diagram */
+    .arch-card {
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .arch-layers {
+      display: grid;
+      gap: 14px;
+    }
+    .arch-layer {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+    .arch-layer-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .arch-layer-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .arch-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      font-size: 12.5px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Principles */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .principle-card {
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 22px;
+    }
+    .principle-card h3 {
+      font-size: 15.5px;
+      margin-bottom: 8px;
+    }
+    .principle-card p {
+      font-size: 13.8px;
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 44px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .pillar, .pillar.wide { grid-column: span 1; }
+      .arch-layer { grid-template-columns: 1fr; gap: 10px; }
+      .principles-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      .hero { padding: 52px 0 44px; }
+      .window-body { grid-template-columns: 1fr; }
+      .win-sidebar {
+        flex-direction: row;
+        overflow-x: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .win-nav-item { width: auto; white-space: nowrap; }
+      .metrics { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>SuperAI Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#pillars" data-i18n="nav_pillars">五大支柱</a>
+        <a href="#architecture" data-i18n="nav_arch">技术架构</a>
+        <a href="#principles" data-i18n="nav_principles">本地优先</a>
+        <a href="#ecosystem" data-i18n="nav_eco">多端协同</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="pill-btn" id="langToggle" aria-label="Switch language">EN</button>
+        <button type="button" class="pill-btn" id="themeToggle" aria-label="Switch theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span data-i18n="hero_badge">macOS 原生桌面 · Local-First AI 研发工作台</span>
+          </div>
+          <h1 data-i18n="hero_title">让所有 AI Agent 共享同一套工程大脑</h1>
+          <p class="hero-sub" data-i18n="hero_sub">
+            SuperAI Studio 将项目运行指挥台、可视化工作流、跨端 Skills 技能库、四层防失忆记忆与神经网络知识图谱融合进一个轻量 macOS 原生应用，并通过统一本地 MCP 协议连接你每天使用的全部编程助手。
+          </p>
+          <div class="cta-row">
+            <a href="#pillars" class="btn-primary" data-i18n="cta_explore">探索五大核心支柱 →</a>
+            <a href="#architecture" class="btn-secondary" data-i18n="cta_arch">查看本地优先架构</a>
+          </div>
+          <div class="metrics">
+            <div>
+              <div class="metric-val">5 Pillars</div>
+              <div class="metric-lbl" data-i18n="m1">项目 · 工作流 · 技能 · 记忆 · 知识</div>
+            </div>
+            <div>
+              <div class="metric-val">100% Local</div>
+              <div class="metric-lbl" data-i18n="m2">SQLite + 文件底座，零云端强制依赖</div>
+            </div>
+            <div>
+              <div class="metric-val">Unified MCP</div>
+              <div class="metric-lbl" data-i18n="m3">一套标准接入主流 CLI / IDE Agent</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="window-shell" aria-label="SuperAI Studio Interactive Preview">
+          <div class="window-bar">
+            <div class="traffic" aria-hidden="true">
+              <span class="r"></span><span class="y"></span><span class="g"></span>
+            </div>
+            <div class="window-title">SuperAI Studio · macOS Native</div>
+            <div style="width:48px;"></div>
+          </div>
+          <div class="window-body">
+            <div class="win-sidebar" role="tablist" aria-label="SuperAI Studio Modules">
+              <button type="button" class="win-nav-item active" data-tab="projects" role="tab" aria-selected="true">
+                <span class="badge-dot" style="background:var(--tone-blue);"></span>
+                <span data-i18n="tab_projects">项目中心</span>
+              </button>
+              <button type="button" class="win-nav-item" data-tab="workflows" role="tab" aria-selected="false">
+                <span class="badge-dot" style="background:var(--tone-violet);"></span>
+                <span data-i18n="tab_workflows">可视化工作流</span>
+              </button>
+              <button type="button" class="win-nav-item" data-tab="skills" role="tab" aria-selected="false">
+                <span class="badge-dot" style="background:var(--tone-teal);"></span>
+                <span data-i18n="tab_skills">Skills 技能库</span>
+              </button>
+              <button type="button" class="win-nav-item" data-tab="memory" role="tab" aria-selected="false">
+                <span class="badge-dot" style="background:var(--tone-amber);"></span>
+                <span data-i18n="tab_memory">分层记忆库</span>
+              </button>
+              <button type="button" class="win-nav-item" data-tab="knowledge" role="tab" aria-selected="false">
+                <span class="badge-dot" style="background:var(--tone-emerald);"></span>
+                <span data-i18n="tab_knowledge">知识与代码图谱</span>
+              </button>
+            </div>
+            <div class="win-main" id="previewPane"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pillars" class="section section-soft">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="p_kicker">Five Core Pillars</div>
+          <h2 data-i18n="p_title">五大核心支柱，从项目现场到长期复利</h2>
+          <p class="section-desc" data-i18n="p_desc">
+            告别传统繁重的后台表格和割裂的 AI 工具配置。每个模块都围绕真实研发闭环设计，沉淀一次、全端复用。
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar wide">
+            <div class="pillar-icon" style="color:var(--tone-blue);background:var(--tone-blue-bg);">01</div>
+            <h3 data-i18n="p1_h">项目中心 · Project Center</h3>
+            <p data-i18n="p1_p">
+              默认首屏即活架构运行星图与独立项目空间轨。一眼掌握多仓库、容器服务、实时脱敏日志与待办问题，一键打包上下文派单给外部 Agent 并在 MCP 回单后由人最终验收。
+            </p>
+            <ul class="pillar-points">
+              <li data-i18n="p1_l1">独立项目空间与动态积木页面装配</li>
+              <li data-i18n="p1_l2">本机与远端探活、实时日志脱敏及高危动作二次确认</li>
+              <li data-i18n="p1_l3">问题工单智能打包投递与 MCP 双向回写</li>
+            </ul>
+          </article>
+
+          <article class="pillar wide">
+            <div class="pillar-icon" style="color:var(--tone-violet);background:var(--tone-violet-bg);">02</div>
+            <h3 data-i18n="p2_h">可视化工作流 · Workflows</h3>
+            <p data-i18n="p2_p">
+              像搭建快捷指令一样编排多 Agent 研发流水线：自由组合需求分析、代码实现、审查验证节点，配合 Git Worktree 隔离与人工审批门禁安全落地复杂任务。
+            </p>
+            <ul class="pillar-points">
+              <li data-i18n="p2_l1">DAG 节点编排与按节点指定 Agent / Skills / 模型</li>
+              <li data-i18n="p2_l2">Git Worktree 分支隔离与人工审批门禁</li>
+              <li data-i18n="p2_l3">执行轨迹留痕与一键复跑验证</li>
+            </ul>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-icon" style="color:var(--tone-teal);background:var(--tone-teal-bg);">03</div>
+            <h3 data-i18n="p3_h">Skills 技能库</h3>
+            <p data-i18n="p3_p">
+              以标准化 <code>SKILL.md</code> 管理个人与团队工程套路，一处维护自动软链互同步至主流 CLI 与 IDE 助手。
+            </p>
+            <ul class="pillar-points">
+              <li data-i18n="p3_l1">统一规范校验与按领域归档</li>
+              <li data-i18n="p3_l2">跨客户端增量互同步与防冲突护栏</li>
+            </ul>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-icon" style="color:var(--tone-amber);background:var(--tone-amber-bg);">04</div>
+            <h3 data-i18n="p4_h">分层记忆库</h3>
+            <p data-i18n="p4_p">
+              按全局规范、项目约束、原子事实、对话溯源四层金字塔管理记忆，在上下文预算内精准召回并静默学习偏好。
+            </p>
+            <ul class="pillar-points">
+              <li data-i18n="p4_l1">全局家规与单项目红线严格隔离</li>
+              <li data-i18n="p4_l2">自动拒写密码、Token 与敏感凭据</li>
+            </ul>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-icon" style="color:var(--tone-emerald);background:var(--tone-emerald-bg);">05</div>
+            <h3 data-i18n="p5_h">神经网络知识与 CodeGraph</h3>
+            <p data-i18n="p5_p">
+              将排障经验、Markdown 与 Word/PDF/PPT 文档自动拆解为互链 Wiki 知识图谱，并内置代码调用链与影响面索引。
+            </p>
+            <ul class="pillar-points">
+              <li data-i18n="p5_l1">经验验证流与多跳图谱检索</li>
+              <li data-i18n="p5_l2">CodeGraph 函数调用与改动影响分析</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="a_kicker">Architecture</div>
+          <h2 data-i18n="a_title">轻量原生桌面壳 × 可移植文件化能力底座</h2>
+          <p class="section-desc" data-i18n="a_desc">
+            SuperAI 由桌面工作台（SuperAI Studio）与纯文件知识/技能规范库（SuperAI Core）组成，零重型中间件依赖，所有资产长期属于你自己。
+          </p>
+        </div>
+
+        <div class="arch-card">
+          <div class="arch-layers">
+            <div class="arch-layer">
+              <div>
+                <div class="arch-layer-title" data-i18n="al1_t">macOS 原生桌面层</div>
+                <div class="arch-layer-sub">Tauri 2 · React 19 · TypeScript</div>
+              </div>
+              <div class="arch-chips">
+                <span class="chip" data-i18n="ac1">原生毛玻璃窗口与托盘常驻</span>
+                <span class="chip" data-i18n="ac2">全局 ⌘K 命令面板</span>
+                <span class="chip" data-i18n="ac3">浅色 / 深色双主题自适应</span>
+                <span class="chip" data-i18n="ac4">项目空间与星云图谱视图</span>
+              </div>
+            </div>
+            <div class="arch-layer">
+              <div>
+                <div class="arch-layer-title" data-i18n="al2_t">本机核心引擎层</div>
+                <div class="arch-layer-sub">Rust Core · Embedded SQLite · Local MCP</div>
+              </div>
+              <div class="arch-chips">
+                <span class="chip">Project Inspector &amp; Audit</span>
+                <span class="chip">Workflow DAG Engine</span>
+                <span class="chip">Skill Symlink Synchronizer</span>
+                <span class="chip">Layered Memory Recall</span>
+                <span class="chip">Wiki &amp; CodeGraph Indexer</span>
+              </div>
+            </div>
+            <div class="arch-layer">
+              <div>
+                <div class="arch-layer-title" data-i18n="al3_t">文件化资产底座</div>
+                <div class="arch-layer-sub">SuperAI Core · Git-Friendly Markdown</div>
+              </div>
+              <div class="arch-chips">
+                <span class="chip">skills/*/SKILL.md</span>
+                <span class="chip">knowledge/</span>
+                <span class="chip">memory/verified/</span>
+                <span class="chip">policies/ &amp; templates/</span>
+                <span class="chip">docs/ Living Handbooks</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="principles" class="section section-soft">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="pr_kicker">Design Principles</div>
+          <h2 data-i18n="pr_title">克制、可验证、永远本地优先</h2>
+          <p class="section-desc" data-i18n="pr_desc">
+            每一个架构决策都服务于长期可维护性、信息安全与真实的研发效率提升。
+          </p>
+        </div>
+
+        <div class="principles-grid">
+          <div class="principle-card">
+            <h3 data-i18n="pr1_h">零锁定与纯文本资产</h3>
+            <p data-i18n="pr1_p">
+              知识、记忆与技能均以清晰的 Markdown 与 JSON/YAML 规范落盘，可直接用 Git 追踪和跨工具迁移，不被任何单一模型或厂商绑架。
+            </p>
+          </div>
+          <div class="principle-card">
+            <h3 data-i18n="pr2_h">安全边界与脱敏默认开启</h3>
+            <p data-i18n="pr2_p">
+              凭据文件强制最小权限存储，日志读取、记忆沉淀与 MCP 上下文回传均内置敏感模式过滤，高危运维指令需人工二次确认并写审计记录。
+            </p>
+          </div>
+          <div class="principle-card">
+            <h3 data-i18n="pr3_h">活文档驱动的工程闭环</h3>
+            <p data-i18n="pr3_p">
+              先手册、后开发、进度实时回写。每次迭代的设计方案、排障证据与测试结果都沉淀为下一轮协作的确定性输入。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ecosystem" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="e_kicker">Multi-Agent Ecosystem</div>
+          <h2 data-i18n="e_title">通过统一本地 MCP 协同多端 AI 助手</h2>
+          <p class="section-desc" data-i18n="e_desc">
+            无论你在终端、IDE 还是桌面编排器中工作，每个接入客户端都能即时共享你的项目上下文、个人偏好、已验证排障经验与技能库。
+          </p>
+        </div>
+        <div class="arch-chips">
+          <span class="chip">Claude Code</span>
+          <span class="chip">Codex CLI / App</span>
+          <span class="chip">Antigravity</span>
+          <span class="chip">T3 Code</span>
+          <span class="chip">Cursor</span>
+          <span class="chip">Qoder</span>
+          <span class="chip">MCP Standard Protocol</span>
+          <span class="chip">Local-First Privacy</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>SuperAI Studio</strong> · <span data-i18n="foot_note">本地优先的个人 AI 研发与知识超级平台</span> · <span>superai.us.mw</span>
+      </div>
+      <div class="footer-links">
+        <a href="#pillars" data-i18n="nav_pillars">五大支柱</a>
+        <a href="#architecture" data-i18n="nav_arch">技术架构</a>
+        <a href="#principles" data-i18n="nav_principles">本地优先</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const I18N = {
+      zh: {
+        nav_pillars: "五大支柱",
+        nav_arch: "技术架构",
+        nav_principles: "本地优先",
+        nav_eco: "多端协同",
+        hero_badge: "macOS 原生桌面 · Local-First AI 研发工作台",
+        hero_title: "让所有 AI Agent 共享同一套工程大脑",
+        hero_sub: "SuperAI Studio 将项目运行指挥台、可视化工作流、跨端 Skills 技能库、四层防失忆记忆与神经网络知识图谱融合进一个轻量 macOS 原生应用，并通过统一本地 MCP 协议连接你每天使用的全部编程助手。",
+        cta_explore: "探索五大核心支柱 →",
+        cta_arch: "查看本地优先架构",
+        m1: "项目 · 工作流 · 技能 · 记忆 · 知识",
+        m2: "SQLite + 文件底座，零云端强制依赖",
+        m3: "一套标准接入主流 CLI / IDE Agent",
+        tab_projects: "项目中心",
+        tab_workflows: "可视化工作流",
+        tab_skills: "Skills 技能库",
+        tab_memory: "分层记忆库",
+        tab_knowledge: "知识与代码图谱",
+        p_kicker: "Five Core Pillars",
+        p_title: "五大核心支柱，从项目现场到长期复利",
+        p_desc: "告别传统繁重的后台表格和割裂的 AI 工具配置。每个模块都围绕真实研发闭环设计，沉淀一次、全端复用。",
+        p1_h: "项目中心 · Project Center",
+        p1_p: "默认首屏即活架构运行星图与独立项目空间轨。一眼掌握多仓库、容器服务、实时脱敏日志与待办问题，一键打包上下文派单给外部 Agent 并在 MCP 回单后由人最终验收。",
+        p1_l1: "独立项目空间与动态积木页面装配",
+        p1_l2: "本机与远端探活、实时日志脱敏及高危动作二次确认",
+        p1_l3: "问题工单智能打包投递与 MCP 双向回写",
+        p2_h: "可视化工作流 · Workflows",
+        p2_p: "像搭建快捷指令一样编排多 Agent 研发流水线：自由组合需求分析、代码实现、审查验证节点，配合 Git Worktree 隔离与人工审批门禁安全落地复杂任务。",
+        p2_l1: "DAG 节点编排与按节点指定 Agent / Skills / 模型",
+        p2_l2: "Git Worktree 分支隔离与人工审批门禁",
+        p2_l3: "执行轨迹留痕与一键复跑验证",
+        p3_h: "Skills 技能库",
+        p3_p: "以标准化 SKILL.md 管理个人与团队工程套路，一处维护自动软链互同步至主流 CLI 与 IDE 助手。",
+        p3_l1: "统一规范校验与按领域归档",
+        p3_l2: "跨客户端增量互同步与防冲突护栏",
+        p4_h: "分层记忆库",
+        p4_p: "按全局规范、项目约束、原子事实、对话溯源四层金字塔管理记忆，在上下文预算内精准召回并静默学习偏好。",
+        p4_l1: "全局家规与单项目红线严格隔离",
+        p4_l2: "自动拒写密码、Token 与敏感凭据",
+        p5_h: "神经网络知识与 CodeGraph",
+        p5_p: "将排障经验、Markdown 与 Word/PDF/PPT 文档自动拆解为互链 Wiki 知识图谱，并内置代码调用链与影响面索引。",
+        p5_l1: "经验验证流与多跳图谱检索",
+        p5_l2: "CodeGraph 函数调用与改动影响分析",
+        a_kicker: "Architecture",
+        a_title: "轻量原生桌面壳 × 可移植文件化能力底座",
+        a_desc: "SuperAI 由桌面工作台（SuperAI Studio）与纯文件知识/技能规范库（SuperAI Core）组成，零重型中间件依赖，所有资产长期属于你自己。",
+        al1_t: "macOS 原生桌面层",
+        al2_t: "本机核心引擎层",
+        al3_t: "文件化资产底座",
+        ac1: "原生毛玻璃窗口与托盘常驻",
+        ac2: "全局 ⌘K 命令面板",
+        ac3: "浅色 / 深色双主题自适应",
+        ac4: "项目空间与星云图谱视图",
+        pr_kicker: "Design Principles",
+        pr_title: "克制、可验证、永远本地优先",
+        pr_desc: "每一个架构决策都服务于长期可维护性、信息安全与真实的研发效率提升。",
+        pr1_h: "零锁定与纯文本资产",
+        pr1_p: "知识、记忆与技能均以清晰的 Markdown 与 JSON/YAML 规范落盘，可直接用 Git 追踪和跨工具迁移，不被任何单一模型或厂商绑架。",
+        pr2_h: "安全边界与脱敏默认开启",
+        pr2_p: "凭据文件强制最小权限存储，日志读取、记忆沉淀与 MCP 上下文回传均内置敏感模式过滤，高危运维指令需人工二次确认并写审计记录。",
+        pr3_h: "活文档驱动的工程闭环",
+        pr3_p: "先手册、后开发、进度实时回写。每次迭代的设计方案、排障证据与测试结果都沉淀为下一轮协作的确定性输入。",
+        e_kicker: "Multi-Agent Ecosystem",
+        e_title: "通过统一本地 MCP 协同多端 AI 助手",
+        e_desc: "无论你在终端、IDE 还是桌面编排器中工作，每个接入客户端都能即时共享你的项目上下文、个人偏好、已验证排障经验与技能库。",
+        foot_note: "本地优先的个人 AI 研发与知识超级平台"
+      },
+      en: {
+        nav_pillars: "Pillars",
+        nav_arch: "Architecture",
+        nav_principles: "Local-First",
+        nav_eco: "Ecosystem",
+        hero_badge: "macOS Native · Local-First AI Engineering Workbench",
+        hero_title: "One Shared Engineering Brain for All Your AI Agents",
+        hero_sub: "SuperAI Studio brings a live Project Center, visual multi-agent Workflows, cross-client Skills Hub, layered Memory, and a Neural Knowledge & CodeGraph engine into a single lightweight macOS native app connected via local MCP.",
+        cta_explore: "Explore Five Pillars →",
+        cta_arch: "View Architecture",
+        m1: "Projects · Workflows · Skills · Memory · Knowledge",
+        m2: "Embedded SQLite + plain files, zero cloud lock-in",
+        m3: "One local MCP protocol for CLI & IDE agents",
+        tab_projects: "Project Center",
+        tab_workflows: "Workflows",
+        tab_skills: "Skills Hub",
+        tab_memory: "Layered Memory",
+        tab_knowledge: "Knowledge & Graph",
+        p_kicker: "Five Core Pillars",
+        p_title: "Five Pillars Built for Real Engineering Loops",
+        p_desc: "Leave cluttered admin tables and fragmented agent configs behind. Capture knowledge once and reuse it across every AI coding client.",
+        p1_h: "Project Center",
+        p1_p: "Start with a live architecture topology map and dedicated per-project workspaces. Inspect multi-repo status, redacted logs, and dispatch context-rich tickets to external agents via MCP.",
+        p1_l1: "Dedicated project spaces & composable module cards",
+        p1_l2: "Health probes, automatic log redaction & confirmed actions",
+        p1_l3: "Context-packed ticket dispatch with human final review",
+        p2_h: "Visual Workflows",
+        p2_p: "Compose repeatable multi-agent DAG pipelines with per-step agent/skill bindings, Git worktree isolation, and explicit human approval gates.",
+        p2_l1: "Composable DAG steps bound to specific agents & skills",
+        p2_l2: "Git worktree isolation & approval checkpoints",
+        p2_l3: "Auditable execution traces & one-click re-runs",
+        p3_h: "Skills Hub",
+        p3_p: "Author reusable engineering playbooks in standard SKILL.md format and synchronize them cleanly across CLI and IDE agents.",
+        p3_l1: "Schema validation & domain categorization",
+        p3_l2: "Cross-client symlink sync & evolution guardrails",
+        p4_h: "Layered Memory",
+        p4_p: "Four-tier memory pyramid—global guardrails, project rules, atomic facts, and conversation provenance—recalled cleanly within a strict token budget.",
+        p4_l1: "Strict separation between global & per-project rules",
+        p4_l2: "Automatic rejection of secrets, tokens & credentials",
+        p5_h: "Neural Knowledge & CodeGraph",
+        p5_p: "Ingest verified troubleshooting notes and rich documents into an interlinked Wiki graph, paired with symbol-level CodeGraph impact analysis.",
+        p5_l1: "Verified experience promotion & multi-hop graph recall",
+        p5_l2: "CodeGraph callers, callees & change-impact mapping",
+        a_kicker: "Architecture",
+        a_title: "Native macOS Shell × Portable File-Based Core",
+        a_desc: "Built on Tauri 2, Rust, React 19, and Git-friendly Markdown files—zero heavy database containers required, and every asset stays yours.",
+        al1_t: "macOS Native Shell",
+        al2_t: "Local Core Engine",
+        al3_t: "File-First Asset Core",
+        ac1: "Native vibrancy & menu-bar tray",
+        ac2: "Global ⌘K command palette",
+        ac3: "Adaptive Light & Dark themes",
+        ac4: "Topology & 3D graph views",
+        pr_kicker: "Design Principles",
+        pr_title: "Restrained, Verifiable, Always Local-First",
+        pr_desc: "Every design decision prioritizes long-term maintainability, data privacy, and tangible engineering velocity.",
+        pr1_h: "Zero Lock-In Plain Text",
+        pr1_p: "Knowledge, memories, and skills live as clean Markdown and JSON/YAML files that work seamlessly with Git and any future AI client.",
+        pr2_h: "Privacy & Redaction by Default",
+        pr2_p: "Least-privilege local storage, automatic credential filtering across logs and MCP payloads, and audited confirmation for sensitive actions.",
+        pr3_h: "Living Handbook Discipline",
+        pr3_p: "Design first, update progress continuously, verify with tests. Every iteration compounds into reliable context for the next task.",
+        e_kicker: "Multi-Agent Ecosystem",
+        e_title: "Unified Local MCP Across Your AI Clients",
+        e_desc: "Whether you work in a terminal, IDE, or desktop orchestrator, every connected client shares the same project context, preferences, and skills.",
+        foot_note: "Local-First Personal AI Engineering & Knowledge Platform"
+      }
+    };
+
+    const PREVIEWS = {
+      projects: {
+        zh: {
+          title: "项目中心 · 活架构星图",
+          tag: "运行态总台",
+          color: "var(--tone-blue)",
+          bg: "var(--tone-blue-bg)",
+          rows: [
+            ["多仓库与版本探活", "自动汇总分支、脏文件与活开发手册", "HEALTHY"],
+            ["实时日志与报错转单", "自动脱敏敏感凭据，一键生成问题工单", "REDACTED"],
+            ["MCP 智能发单与回单", "打包上下文派发外部 Agent，人审结单", "SYNCED"]
+          ],
+          foot: "独立项目空间轨 + Linear 无框焦点事件流，杜绝杂乱卡片堆砌。"
+        },
+        en: {
+          title: "Project Center · Live Topology",
+          tag: "Active Hub",
+          color: "var(--tone-blue)",
+          bg: "var(--tone-blue-bg)",
+          rows: [
+            ["Multi-Repo & Probes", "Branch status, versions & living handbooks", "HEALTHY"],
+            ["Redacted Log Stream", "Live log tailing with credential scrubbing", "REDACTED"],
+            ["MCP Ticket Dispatch", "Packaged context out, human review to close", "SYNCED"]
+          ],
+          foot: "Dedicated project spaces + frameless Linear-style incident stream."
+        }
+      },
+      workflows: {
+        zh: {
+          title: "可视化工作流 · DAG 编排器",
+          tag: "Worktree 隔离",
+          color: "var(--tone-violet)",
+          bg: "var(--tone-violet-bg)",
+          rows: [
+            ["01 方案与手册评审", "绑定代码库研究节点与活手册模板", "DONE"],
+            ["02 并行实现与单测", "独立 Git Worktree 沙箱执行变更", "RUNNING"],
+            ["03 人工审批门禁", "关键变更与发布前强制人工复核", "GATED"]
+          ],
+          foot: "每个节点自由指定 Agent、模型与 Skills，全程留痕可回放。"
+        },
+        en: {
+          title: "Visual Workflows · DAG Builder",
+          tag: "Worktree Safe",
+          color: "var(--tone-violet)",
+          bg: "var(--tone-violet-bg)",
+          rows: [
+            ["01 Plan & Handbook", "Research node paired with handbook spec", "DONE"],
+            ["02 Isolated Execution", "Dedicated Git worktree + automated tests", "RUNNING"],
+            ["03 Human Approval Gate", "Explicit sign-off before high-impact steps", "GATED"]
+          ],
+          foot: "Bind any agent, model, and skill per step with full audit traces."
+        }
+      },
+      skills: {
+        zh: {
+          title: "Skills 技能库 · 统一源同步",
+          tag: "SKILL.md",
+          color: "var(--tone-teal)",
+          bg: "var(--tone-teal-bg)",
+          rows: [
+            ["工程排障与测试技能", "标准化触发词、脚本与校验清单", "VERIFIED"],
+            ["多端软链自动互同步", "一处更新即刻同步至全部本机客户端", "SYNCED"],
+            ["技能演进四道护栏", "先读后改、禁碎片化、严禁写入密钥", "PROTECTED"]
+          ],
+          foot: "跨项目沉淀最佳实践，避免在每个工具里重复写提示词。"
+        },
+        en: {
+          title: "Skills Hub · Single Source Sync",
+          tag: "SKILL.md",
+          color: "var(--tone-teal)",
+          bg: "var(--tone-teal-bg)",
+          rows: [
+            ["Diagnostics & QA Skills", "Standardized triggers, scripts & checklists", "VERIFIED"],
+            ["Cross-Client Symlink", "Maintain once, propagate to every local agent", "SYNCED"],
+            ["Evolution Guardrails", "Read-before-patch, zero secret leakage", "PROTECTED"]
+          ],
+          foot: "Compound engineering playbooks across every AI coding client."
+        }
+      },
+      memory: {
+        zh: {
+          title: "分层记忆库 · 四层防失忆金字塔",
+          tag: "预算内召回",
+          color: "var(--tone-amber)",
+          bg: "var(--tone-amber-bg)",
+          rows: [
+            ["L3 全局偏好与底线", "沟通风格、编码规范、安全红线常驻", "ACTIVE"],
+            ["L2 单项目场景规矩", "按工作目录精准匹配所属项目约束", "SCOPED"],
+            ["L1/L0 原子事实与溯源", "按任务预算精准召回，不撑爆上下文", "INDEXED"]
+          ],
+          foot: "静默学习长期偏好，严禁记录密码、Token 或私钥。"
+        },
+        en: {
+          title: "Layered Memory · 4-Tier Pyramid",
+          tag: "Budget-Aware",
+          color: "var(--tone-amber)",
+          bg: "var(--tone-amber-bg)",
+          rows: [
+            ["L3 Global Preferences", "Communication style, coding rules & guardrails", "ACTIVE"],
+            ["L2 Project Constraints", "Automatically scoped by working directory", "SCOPED"],
+            ["L1/L0 Facts & History", "Token-budgeted recall without context bloat", "INDEXED"]
+          ],
+          foot: "Silently adapts to your workflow while blocking all credentials."
+        }
+      },
+      knowledge: {
+        zh: {
+          title: "神经网络知识库 & CodeGraph",
+          tag: "Wiki + 图谱",
+          color: "var(--tone-emerald)",
+          bg: "var(--tone-emerald-bg)",
+          rows: [
+            ["富文档自动拆解入图", "Word / PDF / Markdown 自动生成互链 Wiki", "LINKED"],
+            ["踩坑经验验证闭环", "从候选经验一键沉淀为已验证知识资产", "VERIFIED"],
+            ["CodeGraph 影响面分析", "符号搜索、调用者追踪与改动风险评估", "INDEXED"]
+          ],
+          foot: "把零散文档与代码结构转化为可多跳检索的活知识网络。"
+        },
+        en: {
+          title: "Neural Knowledge & CodeGraph",
+          tag: "Wiki + Graph",
+          color: "var(--tone-emerald)",
+          bg: "var(--tone-emerald-bg)",
+          rows: [
+            ["Rich Document Ingestion", "Auto-split Docs/PDF/Markdown into linked Wiki", "LINKED"],
+            ["Verified Experience Loop", "Promote battle-tested fixes into graph assets", "VERIFIED"],
+            ["CodeGraph Impact", "Symbol search, callers/callees & blast radius", "INDEXED"]
+          ],
+          foot: "Turn static notes and source trees into a multi-hop living graph."
+        }
+      }
+    };
+
+    let currentTab = "projects";
+    let currentLang = "zh";
+
+    function renderPreview() {
+      const data = PREVIEWS[currentTab][currentLang];
+      const pane = document.getElementById("previewPane");
+      pane.innerHTML = `
+        <div>
+          <div class="win-head" style="margin-bottom:12px;">
+            <strong style="font-size:14.5px;letter-spacing:-0.01em;">${data.title}</strong>
+            <span class="win-tag" style="color:${data.color};background:${data.bg};">${data.tag}</span>
+          </div>
+          <div class="win-card">
+            <div class="win-list">
+              ${data.rows.map(([h, s, st]) => `
+                <div class="win-row">
+                  <div>
+                    <div style="font-weight:600;">${h}</div>
+                    <div class="win-row-sub">${s}</div>
+                  </div>
+                  <span class="status-ok">${st}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--text-muted);">${data.foot}</div>
+      `;
+    }
+
+    function applyLang(lang) {
+      currentLang = lang;
+      document.documentElement.setAttribute("data-lang", lang);
+      document.documentElement.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+      document.title = lang === "zh"
+        ? "SuperAI Studio — 本地优先的 AI 研发与知识超级平台"
+        : "SuperAI Studio — Local-First AI Engineering & Knowledge Platform";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
+      document.getElementById("langToggle").textContent = lang === "zh" ? "EN" : "中文";
+      renderPreview();
+    }
+
+    document.querySelectorAll(".win-nav-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentTab = btn.getAttribute("data-tab");
+        document.querySelectorAll(".win-nav-item").forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        renderPreview();
+      });
+    });
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      applyLang(currentLang === "zh" ? "en" : "zh");
+    });
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+    });
+
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+    renderPreview();
+  </script>
+</body>
+</html>

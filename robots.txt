@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://superai.us.mw/sitemap.xml
